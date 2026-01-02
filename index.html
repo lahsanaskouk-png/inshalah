@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الاستثمار | تسجيل الدخول</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E50914;
+            --dark-bg: #141414;
+            --input-bg: #333;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bca1-0746f3908b4d/62f6b3fb-62f7-4340-9a3d-49f87c959c9d/MA-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg');
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--text-white);
+        }
+
+        .auth-card {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 60px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+
+        h2 { margin-bottom: 28px; font-size: 32px; font-weight: 700; }
+
+        .input-group { margin-bottom: 16px; position: relative; }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--input-bg);
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus { background: #454545; border-bottom: 2px solid #e87c03; }
+
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { background-color: #f40612; }
+
+        .toggle-link {
+            margin-top: 16px;
+            color: #737373;
+            font-size: 16px;
+        }
+
+        .toggle-link span {
+            color: white;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            background: #e87c03;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .loading { opacity: 0.7; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="auth-card" id="authContainer">
+    <h2 id="formTitle">تسجيل الدخول</h2>
+    <div id="errorMessage" class="error-msg"></div>
+    
+    <div class="input-group">
+        <input type="text" id="phone" placeholder="رقم الهاتف (مثال: +212600000000)" dir="ltr">
+    </div>
+    
+    <div class="input-group">
+        <input type="password" id="password" placeholder="كلمة المرور">
+    </div>
+
+    <button class="btn-main" id="submitBtn" onclick="handleAuth()">دخول</button>
+
+    <div class="toggle-link" id="toggleText">
+        جديد في المنصة؟ <span onclick="toggleForm()">سجل الآن</span>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
